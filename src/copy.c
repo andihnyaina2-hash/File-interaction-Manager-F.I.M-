@@ -6,7 +6,6 @@ int copy(char *__src,char *__dst){
 
   char text[BUFF];
   int fd_src=open(__src,O_RDONLY);
-
   if(fd_src == -1){
     fprintf(stderr,"Can't access the file %s \n",__src);
     return -1;
@@ -48,20 +47,20 @@ int copy_dir(char *__src,char *__dst){
     return 1;
   }
 
-  dirent *tap;
+  dirent *file_name;
   char f_src[BUFF];
   char f_dst[BUFF];
   
   //this let the program read inside the directory
 
-  while((tap = readdir(src_dir))!=NULL){
+  while((file_name = readdir(src_dir))!=NULL){
 
-    if(strcmp(tap->d_name,".")==0 || strcmp(tap->d_name,"..")==0){
+    if(strcmp(file_name->d_name,".")==0 || strcmp(file_name->d_name,"..")==0){
       continue;
     }
     else{
-      sprintf(f_src,"%s%s",__src,tap->d_name);
-      sprintf(f_dst,"%s%s",__dst,tap->d_name);
+      sprintf(f_src,"%s%s",__src,file_name->d_name);
+      sprintf(f_dst,"%s%s",__dst,file_name->d_name);
       copy(f_src,f_dst);
     }
   }
