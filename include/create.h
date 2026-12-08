@@ -1,7 +1,12 @@
+#include <dirent.h>
+#include <fcntl.h>
+#include <unistd.h>
+#include <sys/stat.h>
+
 #ifndef CREATE_H
 #define CREATE_H
 
-int file_create(int __file_name);
-int dir_create(int __directory_name);
+void __file_create(char *__file_name);
+void __dir_create(char *__directory_name);
 
 #endif
