@@ -6,6 +6,7 @@ int copy(char *__src,char *__dst){
 
   char text[BUFF];
   int fd_src=open(__src,O_RDONLY);
+
   if(fd_src == -1){
     fprintf(stderr,"Can't access the file %s \n",__src);
     return -1;
