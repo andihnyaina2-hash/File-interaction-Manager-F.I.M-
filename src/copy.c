@@ -30,8 +30,10 @@ int copy(char *__src,char *__dst){
         token=strtok(NULL,"/");
       }
 
-      sprintf(final_destination,"%s%s",token,__dst);
+      sprintf(final_destination,"%s%s",__dst,file_src_name);
+      printf("%s\n",final_destination);
       copy(__src,final_destination);
+      return 0;
     }
     
     else{
