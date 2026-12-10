@@ -1,4 +1,6 @@
 #include "../include/copy.h"
+#include <stdio.h>
+#include <string.h>
 
 //In this case the source is a file but what if it's an entire a directory ??
 
@@ -6,7 +8,7 @@ int copy(char *__src,char *__dst){
 
   char text[BUFF];
   int fd_src=open(__src,O_RDONLY);
-
+  
   if(fd_src == -1){
     fprintf(stderr,"Can't access the file %s \n",__src);
     return -1;
@@ -15,9 +17,28 @@ int copy(char *__src,char *__dst){
   int fd_dst=open(__dst,O_RDONLY|O_WRONLY|O_CREAT|O_TRUNC,0644);
 
   if(fd_dst == -1){
-    fprintf(stderr,"can't access the file destination : %s \n",__dst);
-    close(fd_src);
-    return -1;
+    DIR *dst_dir;
+    if((dst_dir = opendir(__dst))!= NULL){
+      closedir(dst_dir);
+      char *token;
+      char *file_src_name;
+      char final_destination[BUFF];
+      token=strtok(__src,"/");
+
+      while(token != NULL){
+        file_src_name=token;
+        token=strtok(NULL,"/");
+      }
+
+      sprintf(final_destination,"%s%s",token,__dst);
+      copy(__src,final_destination);
+    }
+    
+    else{
+      fprintf(stderr,"can't access the file destination : %s \n",__dst);
+      close(fd_src);
+      return -1;
+    }
   }
   
   ssize_t character ;
