@@ -22,7 +22,7 @@ int copy(char *__src,char *__dst){
       closedir(dst_dir);
       char *token;
       char *file_src_name;
-      char final_destination[BUFF];
+      char *__destination;
       token=strtok(__src,"/");
 
       while(token != NULL){
@@ -30,9 +30,9 @@ int copy(char *__src,char *__dst){
         token=strtok(NULL,"/");
       }
 
-      sprintf(final_destination,"%s%s",__dst,file_src_name);
-      printf("%s\n",final_destination);
-      copy(__src,final_destination);
+      sprintf(__destination,"%s%s",__dst,file_src_name);
+      printf("%s\n",__destination);
+      copy(__src,__destination);
       return 0;
     }
     
