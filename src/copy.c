@@ -15,9 +15,14 @@ int copy(char *__src,char *__dst){
   int fd_dst=open(__dst,O_RDONLY|O_WRONLY|O_CREAT|O_TRUNC,0644);
 
   if(fd_dst == -1){
+
     DIR *dst_dir;
+
+    //if the __dst failed to open , we verify if it's a directory or not
+    
     if((dst_dir = opendir(__dst))!= NULL){
       closedir(dst_dir);
+
       char *token;
       char *tmp;
       char *file_src_name;
