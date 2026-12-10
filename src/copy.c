@@ -1,6 +1,4 @@
 #include "../include/copy.h"
-#include <stdio.h>
-#include <string.h>
 
 //In this case the source is a file but what if it's an entire a directory ??
 
@@ -21,17 +19,19 @@ int copy(char *__src,char *__dst){
     if((dst_dir = opendir(__dst))!= NULL){
       closedir(dst_dir);
       char *token;
+      char *tmp;
       char *file_src_name;
+      strncpy(tmp,__src,strlen(__src));
       char *__destination;
-      token=strtok(__src,"/");
+      token=strtok(tmp,"/");
 
       while(token != NULL){
         file_src_name=token;
         token=strtok(NULL,"/");
       }
-
+      
+      printf("%s\n",file_src_name);
       sprintf(__destination,"%s%s",__dst,file_src_name);
-      printf("%s\n",__destination);
       copy(__src,__destination);
       return 0;
     }
@@ -48,7 +48,7 @@ int copy(char *__src,char *__dst){
   //reading character and pasting it into the new file
   
   while((character=read(fd_src,text,BUFF))>0){
-
+    printf("n=%lu\n",character);
     if(write(fd_dst,text,character)!=character){
       perror("write");
       _exit(EXIT_FAILURE);
